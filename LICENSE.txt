@@ -1,0 +1,2 @@
+NOIR PALACE — personal packaging project.
+No new public redistribution or open-source license is granted by this packaging configuration. Existing rights and original licensing terms remain unchanged. Third-party Python, BeeWare, Toga, and other dependencies remain subject to their own licenses.

@@ -1,0 +1,28 @@
+NOIR PALACE — iPhone (iOS 17+) / AltStore Classic
+
+BU DOSYA BİR KAYNAK + DERLEME PAKETİDİR. ZIP doğrudan AltStore ile kurulmaz. Bu ortamda iOS SDK ve macOS Xcode bulunmadığı için çalışan IPA henüz üretilmemiştir; derleme ve iPhone testi eksiktir.
+
+Bu sürüm önceki misafir-only iPhone taslağından farklıdır: masaüstündeki değişmemiş HTML/oyunlar, Python hesap sunucusu ve sanal kredi işlevleri paket içinde yer alır. iOS içinde gömülü Python ve Toga'nın WKWebView penceresi kullanılır. Uygulama Safari sekmesi açmayı gerektirmez; hesap verileri iPhone'un uygulama alanında ayrı SQLite dosyasına kaydedilir. Windows hesapları/bakiyesi otomatik eşitlenmez. Gerçek para yatırma, çekme ve tahsilat yoktur. iOS çalışma uyumluluğu henüz doğrulanmamıştır.
+
+YÖNTEM A — WINDOWS ÜZERİNDEN GITHUB ACTIONS MACOS DERLEMESİ
+1. GitHub.com'da kendi hesabınıza giriş yapın veya hesap açın. Özel (private) boş bir depo oluşturun; isteğe bağlı olarak GitHub Desktop ile yerel kopyasını alın.
+2. Bu ZIP'i tamamen çıkarın. İçindeki tüm proje dosyaları (pyproject.toml, src, resources, scripts ve .github klasörü dahil) deponun köküne eklenmeli, commit ve push yapılmalıdır. Dosyaları ekstra bir üst klasörün altına yüklemeyin. Gerçek kişisel hesap bilgileri, Apple şifreleri ve SQLite veritabanı yüklemeyin.
+3. GitHub'da Actions sekmesine gidin. "NOIR PALACE - iPhone IPA" akışını seçip Run workflow düğmesiyle başlatın. İş akışı GitHub'ın macOS-15 çalışanında Xcode ile cihaz uygulamasını derlemeyi ve IPA oluşturmayı dener.
+4. Başarılı çalışma tamamlanırsa çalıştırmanın Artifacts bölümündeki NOIR_PALACE_iPhone_IPA arşivini indirin ve çıkarın. İçinde NOIR_PALACE_iPhone.ipa ve SHA-256 doğrulama dosyası bulunur. İş akışı başarısız olursa IPA oluşturulmuş sayılmaz; hata kaydını kontrol edin.
+5. GitHub özel depolarında macOS kullanımının dakika kotası/ücretlendirmesi olabilir. Çalıştırmadan önce hesabınızın ayarlarını kontrol edin. Bu projede harici bir hesapta işlem veya derleme tarafımızdan başlatılmadı.
+
+YÖNTEM B — MAC ÜZERİNDE XCODE
+1. Xcode ve Python 3.13 kurulu, Xcode ilk çalıştırma ve lisans adımları tamamlanmış bir Mac'te bu ZIP'i çıkarın.
+2. Terminal'de proje klasörünü açın. `python3 -m venv .venv` ardından `source .venv/bin/activate` çalıştırın. `python3 -m pip install briefcase==0.4.8` ile resmi paketleme aracını kurun.
+3. `bash scripts/build_ipa.sh` komutuyla cihaz IPA derlemesini başlatın. Başarılı olduğunda dist/NOIR_PALACE_iPhone.ipa üretilir. Gerekli iOS bağımlılıkları resmi kaynaklardan derleme sırasında indirilir. Bu IPA kişisel imzalama öncesi imzasızdır.
+
+ALTSTORE CLASSIC İLE KİŞİSEL KURULUM
+1. Resmi Windows AltServer ve AltStore Classic kurulum rehberi: https://faq.altstore.io/altstore-classic/how-to-install-altstore-windows
+2. Gerçek cihaz için derlenmiş IPA'yı iPhone Dosyalar uygulamasına aktarın.
+3. AltStore Classic > My Apps > + üzerinden IPA'yı seçin. AltServer açık ve iPhone ile bağlantılı olmalı. AltStore kişisel Apple hesabınızla imzalamayı tamamlamalıdır. Apple hesabınızı yalnızca resmi uygulama içinde kullanın; burada veya başka kişilere göndermeyin.
+4. Kurulum başarılı olursa NOIR PALACE ana ekranda kendi simgesiyle görünür. Ücretsiz kişisel imzalama ile kurulan uygulamaların güncel imzalama süresini/yenilemesini AltStore üzerinden takip edin.
+
+SINIRLAR
+- AltStore PAL ve Classic farklı dağıtım yollarına sahiptir. Bu paket kişisel AltStore Classic çalışması için tasarlanmıştır; mağazada yayınlanmış uygulama değildir.
+- iPhone cihazında üyelik, oyun, dosya seçimi, ses, WebKit, gömülü Python'un SQLite/OpenSSL modülleri ve AltStore imzalama süreci ayrıca test edilmelidir. Sorun çıkarsa başarı gösterilmez.
+- İmzalama anahtarı, Apple hesap bilgisi veya sertifika bu projeye eklenmemiştir.

@@ -1,0 +1,27 @@
+name: NOIR PALACE - iPhone IPA
+on:
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  build-device-ipa:
+    runs-on: macos-15
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.13'
+      - name: Install iOS packaging tool
+        run: python3 -m pip install briefcase==0.4.8
+      - name: Compile real iPhoneOS application and verify IPA
+        run: bash scripts/build_ipa.sh
+      - name: Save personal-installation artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: NOIR_PALACE_iPhone_IPA
+          path: |
+            dist/NOIR_PALACE_iPhone.ipa
+            dist/NOIR_PALACE_iPhone.ipa.sha256
+          if-no-files-found: error
+          retention-days: 7

@@ -1,0 +1,21 @@
+[tool.briefcase]
+project_name = "NOIR-PALACE"
+bundle = "com.noirpalace.personal"
+version = "1.1.0"
+author = "NOIR PALACE"
+license = "LicenseRef-UnknownLicense"
+license_files = ["LICENSE.txt"]
+description = "Local virtual-credit game lounge for iPhone"
+
+[tool.briefcase.app.noirpalace]
+formal_name = "NOIR PALACE"
+description = "Local virtual-credit game lounge"
+long_description = "Personal iPhone application with a local account database and virtual game credits only."
+sources = ["src/noirpalace"]
+icon = "resources/icon"
+requires = []
+
+[tool.briefcase.app.noirpalace.iOS]
+requires = ["toga-iOS==0.5.7"]
+min_os_version = "17.0"
+splash_background_color = "#100c16"
